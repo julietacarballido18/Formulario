@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana 12_Formularios</title> 
+    <link rel="stylesheet" href="estilos.css"><!-- Un formulario es un conjunto de campos donde el usiario debe ingresar algo, asi sea para enviar algo, o para recibirlo --> <!-- El formulario por si solo no hace nada, puede tener varios controles con distintas funciones -->
+    <!-- Controles: 
+        botones:
+            submit: para enviar la información del formulario
+            file: permite subir archivos
+        de texto: 
+            text: una sola linea de texto libre
+            tipo password: una sola linea pero no se ve lo que escribis. *****
+            email: especifico para mandar un email
+            textarea: una caja de texto, más de una linea
+        de selección: 
+            radio: (circulos) de opción unica
+            checkbox: (cuadrados) puedo elegir mas de una opción o nunguna
+            select: despliega varias opciones
+        -->
+</head> 
+<body>
+    <main>
+        <h1><span>Resumen </span>del carrito de compras</h1>
+        <form action="" method="post"> <!-- action es alguien que va a procesar el formulario --> 
+            <!--method: tenemos dos metodos para enviar la información
+                    get: consguir cosas, traer algo, solicitar información, ej buscar algo
+                    post: enviar, mandar, mi info se guarda en algun lado, ej login  -->
+            <fieldset class="columna" id="datos"> <!-- agrupa campos que tengan una relación -->
+                <legend>Datos Personales</legend> <!-- título del grupo -->
+
+                <label for="nombre">Nombre *</label> 
+                <input type="text" name="nombre" placeholder="Escriba su nombre" id="nombre " required> 
+                    <!-- type: indica que tipo de formulario es
+                        name: que tiene que hacer el formulario, para que sirve
+                        placeholder: texto fantasma que se borra cuadno empezas a escribir
+                        maxlength: limita la cantidad de caracteres que poder escribir-->
+
+                <label for="apellido">Apellido *</label> <!-- Nombre de cada imput -->
+                <input type="text" name="apellido" placeholder="Escriba su apellido" id="apellido" required> 
+
+                <label for="email">Email *</label>
+                <input type="email" name="email" placeholder="Escriba su email" id="email" required>
+                
+                <label for="pass">Contraseña *</label>
+                <input type="password" name="pass" placeholder="Escriba su contraseña" id="pass" required>
+
+            </fieldset>
+
+            <div class="columna" id="medio">
+                <fieldset class="margen">
+                    <legend>Formas de Pago</legend>
+                    <!-- En el caso de los radio, todos los imputs del grupo, llevan el mismo name. Es lo que hace que sean excluyentes entre todos -->
+                    <input type="radio" name="pago" id="efectivo" value="efectivo"> <!-- value: que valor tiene el input, en que se trnaforma, lo que la persoan escribe -->
+                    <label for="efectivo">Efectivo</label>
+<br>
+                    <input type="radio" name="pago" id="tarjeta" value="tarjeta">
+                    <label for="tarjeta">Tarjeta</label>
+<br>
+                    <input type="radio" name="pago" id="transferencia" value="transferencia">
+                    <label for="transferencia">Transferencia</label>
+                </fieldset>
+            
+                <fieldset>
+                    <legend>Agregar extras</legend>
+                <input type="checkbox" name="extras" id="bolsa" value="bolsa">
+                    <label for="bolsa">Bolsa reciclable</label>
+<br>
+                    <input type="checkbox" name="extras" id="papel" value="papel">
+                    <label for="papel">Papel de regalo</label>
+<br>
+                    <input type="checkbox" name="extras" id="cambio" value="cambio">
+                    <label for="cambio">Tarjeta de cambio</label>
+                </fieldset>
+            </div>           
+
+            <div class="columna" id="tercera">
+                <label for="sucursales">Sucursales</label>
+                <select name="sucursales" id="sucursales" >
+                    <option value="" disabled selected>Selecciona una opción</option> <!-- opción "falsa", el disabled se usa para que esa opción no se pueda seleccionar, y selected deja que la opcion se vea  -->
+                    <optgroup label="Zona Norte"> <!-- para agrupar las opciones -->
+                    <option value="sucu1">Sucursal 1</option>
+                    <option value="sucu2">Sucursal 2</option>
+                    </optgroup>
+                    <optgroup label="Zona Sur">
+                    <option value="sucu3">Sucursal 3</option>
+                    <option value="sucu4">Sucursal 4</option>
+                    </optgroup>
+                    <optgroup label="Zona Este">
+                    <option value="sucu5">Sucursal 5</option>
+                    <option value="sucu6">Sucursal 6</option>
+                    </optgroup>
+                    <optgroup label="Zona Oeste">
+                    <option value="sucu7">Sucursal 7</option>
+                    <option value="sucu8">Sucursal 8</option>
+                    </optgroup>
+                </select>
+
+                <label for="Indicaciones">Indicaciones de entrega</label>
+                <textarea name="indicaciones" id="indicaciones" placeholder="Por ejemplo: El timbre no anda, llamar por telefono"></textarea><!-- Las etiquetas de apertira y cierra van pegadas, sin espacio en el medio -->
+            </div>
+
+            <div id="botones">
+                <button type="reset" id="borrar">Borrar todo</button>
+                <button type="submit" id="enviar">Realizar comprar</button>
+            </div>
+            
+        </form>
+
+<br>
+
+        <table>
+            <caption> Resumen de la compra</caption> <!-- título de la tabla -->
+
+            <thead> <!-- encabezado de la tabla -->
+                <tr><!-- fila -->
+                    <th class="ancho">Producto</th> <!-- celda -->
+                    <th>Cantidad</th>
+                    <th>Precio unitario</th>
+                    <th>Subtotal</th>
+                </tr> 
+            </thead>
+
+            <tbody>
+                <tr>
+                    <th>Auriculares inalambicos</th>
+                    <td rowspan="2">3</td> <!-- rowspan: cuantas filas quiero que ocupe esta celda -->
+                    <td>$25.000</td>
+                    <td>$25.000</td>
+                </tr>
+                <tr>
+                    <th>Funda para celular</th>
+                    
+                    <td>$8.000</td>
+                    <td>$16.000</td>
+                </tr>
+                <tr>
+                    <th>Cargador rápido usb-c</th>
+                    <td>1</td>
+                    <td>$12.000</td>
+                    <td>$12.000</td>
+                </tr>
+                <tr>
+                    <th>Protector de pantalla</th>
+                    <td>3</td>
+                    <td>$3.500</td>
+                    <td>$10.500</td>
+                </tr>
+            </tbody>
+
+            <tfoot>
+                <tr>
+                    <td colspan="4">Total de la compra: $63.500</td>  <!-- colspan: Para que ocupe más celdas -->
+                </tr>
+            </tfoot>
+        </table>
+
+        <section id="cosas">
+            <iframe id="mapa" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3271.9328321294365!2d-56.15532922338063!3d-34.908135073640445!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x959f810ea9aca9c5%3A0xf6feaf1b6fa0f327!2sJos%C3%A9%20Mart%C3%AD%203067%2C%2011300%20Montevideo%2C%20Departamento%20de%20Montevideo!5e0!3m2!1ses!2suy!4v1763724823362!5m2!1ses!2suy" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe> <!-- para poner un mapa -->
+
+            <iframe id="video" src="https://www.youtube.com/embed/7WsWAGue9dc?si=f0JLGFywZbdlj6D1" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> <!-- para poner un video de youtube -->
+        </section>
+    </main>
+</body>
+</html>

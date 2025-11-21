@@ -1,0 +1,215 @@
+*{
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    background-image: url(fondo);
+    background-size: cover;
+}
+
+main{
+    max-width: 1200px;
+    margin: 50px auto;
+    background-color: rgba(238, 219, 184, 0.877);
+    padding: 50px;
+    border-radius: 10px;
+}
+
+h1{
+    color: rgba(199, 82, 102, 0.932);
+    font-weight: 300;
+    font-size: 40px;
+    margin-bottom: 25px;
+}
+
+h1 span{
+    font-weight: bold;
+    font-size: 30px ;
+    text-transform: uppercase;
+    display: block; /* para que quede el span arriba y el resto abajo */
+}
+
+h2{
+    color: rgba(148, 37, 55, 0.932);
+}
+
+form{
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.columna{
+    width: 30%;
+}
+
+fieldset{
+    border: none;
+}
+
+legend, #tercera label{
+    color: rgba(148, 37, 55, 0.932);
+    font-weight: bold;
+    margin: 10px;
+}
+
+#datos label, #tercera label{
+    display: block;
+    margin-bottom: 5px;
+}
+
+#datos input, select, textarea{
+    margin-bottom: 10px;
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid rgb(148, 37, 55);
+    border-left: 10px solid rgb(148, 37, 55);
+    border-radius: 5px;
+    background-color: rgba(255, 255, 255, 0.37);
+    transition: 0.3s;
+}
+
+#datos input:hover{
+    border: 2px solid rgb(148, 37, 55);
+    background-color: rgba(255, 255, 255, 0.795);   
+}
+
+#datos input:focus{ /* cuando hago click en donde voy a escribir */
+    border: 2px solid rgb(148, 37, 55);
+    background-color: rgb(219, 217, 217);
+    outline: none; /* saca el borde cuando haces click */
+}
+
+#datos input:focus::placeholder{
+    color: rgba(0, 0, 0, 0.781);
+}
+
+.margen{
+    margin-bottom: 25px;
+}
+
+#medio{
+    line-height: 28px;
+}
+
+#medio input{
+    accent-color: rgb(148, 37, 55); /* cambia el color que aparece cuando hacemos click */
+}
+
+select{
+    margin-bottom: 25px;
+}
+
+textarea{
+    height: 120px;
+    resize: none; /* para no poder agrandar ni achicar */
+}
+
+button{
+    margin-bottom: 10px;
+    width: 40%;
+    padding: 10px;
+    border-radius: 50px;
+    transition: 0.3s;
+}
+
+#borrar{
+    background-color: rgba(247, 176, 44, 0.63);
+    font-weight: normal;
+    color: white;
+}
+
+#borrar:hover{
+    background-color: rgb(247, 176, 44);
+    font-weight:  bolder;
+}
+
+#enviar{
+    background-color: rgba(148, 37, 55, 0.781);
+    font-weight: normal;
+    color: white;
+}
+
+#enviar:hover{
+    background-color: rgb(143, 13, 35);
+    font-weight: bolder;
+}
+
+#botones{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20;
+    border-top: 1px solid rgb(156, 156, 156);
+    padding-top: 20px;
+    width: 100%;
+}
+
+table{
+    width: 70%;
+    margin: auto;
+/*     border-collapse: collapse;  para que las cerdas queden pegadas*/
+    border-spacing: 10px; /* para separar más las celdas */
+}
+
+caption{
+    color: rgb(148, 37, 55);
+    font-size: 22px;
+    padding: 15px;
+    border-bottom: 2px solid rgb(148, 37, 55);
+    font-weight: bolder;   
+}
+
+thead th{
+    width: 25%;
+    padding: 15px;
+    background-color: rgba(207, 57, 82, 0.233);
+    border-left: 10px solid rgb(148, 37, 55);
+}
+
+tbody th{
+    text-align: left;
+    padding: 10px;
+    font-weight: 500;
+    border-bottom: 1px solid rgba(148, 37, 55, 0.644);
+}
+
+.ancho{
+    width: 40%;
+}
+
+td{
+    text-align: center;
+    border-bottom: 1px solid rgba(148, 37, 55, 0.644);
+}
+
+tfoot td{
+    padding: 15px;
+    text-align: right;
+    background-color: rgba(85, 8, 21, 0.726);
+    color: white;
+    font-weight: bold;
+}
+
+#cosas{
+    margin-top: 100px;
+    display: flex;
+    justify-content: space-between;
+}
+
+#mapa, #video{
+    border: none;
+    width: 49%;
+    height: 300px;
+    border-radius: 30px;  
+}
+
+
+
+
+
+
